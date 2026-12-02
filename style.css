@@ -1,0 +1,320 @@
+/* ============================================
+   style.css — 个人网站的样式文件
+   作用是：让 HTML 里的内容"变好看"
+   核心要学三件事：选择器、盒模型、布局(Flex/Grid)
+   ============================================ */
+
+/* ---------- 1. CSS 变量（定义主题色） ---------- */
+/* :root 表示"根元素"，在这里定义的变量全页面都能用 */
+/* 好处：改一次颜色，全站生效；也是做暗色模式的基础 */
+:root {
+  --bg: #ffffff;            /* 页面背景色 */
+  --bg-soft: #f5f7fa;       /* 板块的浅色背景 */
+  --text: #1a1a1a;          /* 正文颜色 */
+  --text-secondary: #555;   /* 次要文字颜色 */
+  --primary: #2563eb;       /* 主题色（蓝色） */
+  --primary-soft: #dbeafe;  /* 主题色的浅色版本，做标签背景 */
+  --border: #e5e7eb;        /* 边框颜色 */
+  --card: #ffffff;          /* 卡片背景 */
+}
+
+/* 暗色模式：给 <html> 加上 data-theme="dark" 后生效（由 JS 切换） */
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --bg-soft: #1e293b;
+  --text: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --primary: #3b82f6;
+  --primary-soft: #1e3a5f;
+  --border: #334155;
+  --card: #1e293b;
+}
+
+/* ---------- 2. 基础重置 ---------- */
+/* * 是"通配符选择器"，选中所有元素。先清掉浏览器默认的外边距 */
+* {
+  margin: 0;       /* 外边距 */
+  padding: 0;      /* 内边距 */
+  box-sizing: border-box; /* 让宽高把内边距和边框算进去，布局更直观 */
+}
+
+html {
+  scroll-behavior: smooth; /* 点击锚点链接时平滑滚动，而不是瞬间跳 */
+}
+
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6; /* 行高，让文字不那么挤 */
+}
+
+/* ---------- 3. 通用容器 ---------- */
+/* .container 用来让内容限定宽度并居中，全站复用 */
+.container {
+  max-width: 900px;        /* 内容最宽 900px */
+  margin: 0 auto;          /* 上下 0，左右 auto = 水平居中 */
+  padding: 0 24px;         /* 左右留 24px 呼吸空间 */
+}
+
+/* ---------- 4. 导航栏 ---------- */
+.navbar {
+  position: sticky;   /* 吸顶：往下滚动时导航始终停在顶部 */
+  top: 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  z-index: 10;        /* 保证导航浮在其他内容上面 */
+}
+
+.navbar-inner {
+  display: flex;              /* Flexbox：让子元素横向排列 */
+  align-items: center;        /* 垂直居中 */
+  justify-content: space-between; /* 两端对齐：logo 在左，菜单在右 */
+  height: 60px;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--text);
+  text-decoration: none; /* 去掉链接默认的下划线 */
+}
+
+/* 导航菜单：也是横向排列，中间留空隙 */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px; /* gap 是子元素之间的间距 */
+}
+
+.nav-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 15px;
+}
+
+/* :hover 是伪类，鼠标悬停时触发 */
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+/* 汉堡按钮：默认隐藏，手机上才显示（见下方媒体查询） */
+.hamburger {
+  display: none;          /* 桌面端不显示 */
+  flex-direction: column; /* 三条横线竖着排 */
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* 汉堡按钮的三条横线，用 span 画出来 */
+.hamburger span {
+  width: 24px;
+  height: 2px;
+  background: var(--text);
+}
+
+/* 主题切换按钮 */
+.theme-btn {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: none;
+  padding: 6px 14px;
+  border-radius: 16px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* ---------- 5. Hero 首屏 ---------- */
+.hero {
+  padding: 100px 0 80px; /* 上 100、左右 0、下 80 */
+  text-align: center;    /* 文字居中 */
+}
+
+.hero h1 {
+  font-size: 44px;
+  margin-bottom: 12px;
+}
+
+/* highlight 类：给名字上一个主题色 */
+.highlight {
+  color: var(--primary);
+}
+
+.hero-subtitle {
+  font-size: 18px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.hero-desc {
+  font-size: 16px;
+  color: var(--text-secondary);
+  max-width: 560px;
+  margin: 0 auto 32px; /* 居中并和下面按钮拉开距离 */
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center; /* 按钮居中 */
+  gap: 16px;
+}
+
+/* 通用按钮样式 */
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+/* 实心主按钮 */
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+/* 描边次按钮 */
+.btn-outline {
+  border: 1px solid var(--primary);
+  color: var(--primary);
+}
+
+/* ---------- 6. 通用板块 ---------- */
+.section {
+  padding: 64px 0;
+}
+
+/* 每个板块的标题 */
+.section-title {
+  font-size: 28px;
+  margin-bottom: 24px;
+}
+
+/* 关于我列表 */
+.about-list {
+  list-style: none; /* 去掉列表前面的圆点 */
+  margin-bottom: 16px;
+}
+
+.about-list li {
+  padding: 6px 0;
+}
+
+.about-text {
+  color: var(--text-secondary);
+}
+
+/* ---------- 7. 技能标签 ---------- */
+.skills {
+  display: flex;
+  flex-wrap: wrap; /* 标签太多放不下时自动换行 */
+  gap: 10px;
+}
+
+.skill-tag {
+  background: var(--primary-soft);
+  color: var(--primary);
+  padding: 8px 16px;
+  border-radius: 20px; /* 圆角拉大就是"胶囊"形状 */
+  font-size: 14px;
+}
+
+/* ---------- 8. 项目卡片 ---------- */
+.project-grid {
+  display: grid;                          /* Grid 网格布局 */
+  grid-template-columns: repeat(2, 1fr);  /* 两列，每列等宽 */
+  gap: 20px;                              /* 卡片之间的间距 */
+}
+
+.project-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.project-card h3 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.project-desc {
+  color: var(--text-secondary);
+  font-size: 15px;
+  margin-bottom: 16px;
+}
+
+.project-tags span {
+  display: inline-block;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  margin-right: 8px;
+}
+
+/* ---------- 9. 页脚 ---------- */
+.footer {
+  background: var(--bg-soft);
+  padding: 48px 0;
+  text-align: center;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+
+.contact-links a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.copyright {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* ============================================
+   响应式布局：媒体查询
+   @media 表示"当屏幕宽度 ≤ 640px 时"，应用下面这些规则
+   （也就是手机屏幕）
+   ============================================ */
+@media (max-width: 640px) {
+  .hero h1 {
+    font-size: 32px; /* 手机上标题小一点 */
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr; /* 手机上项目卡片改成一列 */
+  }
+
+  /* 手机上：隐藏横向菜单，显示汉堡按钮 */
+  .nav-links {
+    display: none;              /* 默认收起 */
+    position: absolute;         /* 从导航栏下方弹出 */
+    top: 60px;
+    left: 0;
+    right: 0;
+    flex-direction: column;     /* 菜单项竖着排 */
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px;
+    gap: 16px;
+  }
+
+  /* 加了 .open 类时，展开菜单（由 JS 切换这个类） */
+  .nav-links.open {
+    display: flex;
+  }
+
+  .hamburger {
+    display: flex; /* 手机上显示汉堡按钮 */
+  }
+}

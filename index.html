@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<!-- 这一行告诉浏览器：这是一个 HTML5 文档，必须写在第一行 -->
+<html lang="zh-CN">
+<!-- lang="zh-CN" 表示页面语言是简体中文，对搜索引擎和屏幕阅读器友好 -->
+
+<head>
+  <!-- <head> 里放的是"给浏览器看的信息"，用户看不到，但很重要 -->
+  <meta charset="UTF-8">
+  <!-- charset 规定字符编码，UTF-8 才能正常显示中文，不写会乱码 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- viewport 让手机也能正常缩放显示，响应式布局的前提 -->
+  <title>刘文祥 · 个人主页</title>
+  <!-- <title> 显示在浏览器标签页上，把"刘文祥"换成你的名字 -->
+  <link rel="stylesheet" href="style.css">
+  <!-- 引入外部 CSS 文件，样式写在 style.css 里，和结构分离 -->
+</head>
+
+<body>
+  <!-- <body> 里是用户真正能看到的所有内容 -->
+
+  <!-- ============ 1. 导航栏 ============ -->
+  <header class="navbar">
+    <!-- <header> 是语义化标签，表示"页头"区域 -->
+    <div class="container navbar-inner">
+      <!-- container 是自定义类，用来限制内容宽度并居中，见 CSS -->
+      <a href="#home" class="logo">刘文祥</a>
+      <!-- 这是左上角的"logo"，点击回到顶部，#home 是锚点跳转 -->
+
+      <!-- 汉堡按钮：手机上点它展开菜单，三条横线由 CSS 画出来 -->
+      <button class="hamburger" id="hamburger" aria-label="打开菜单">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- 导航菜单，每个 <a> 的 href="#xxx" 会跳到页面里对应 id 的板块 -->
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">关于</a>
+        <a href="#skills">技能</a>
+        <a href="#projects">项目</a>
+        <a href="#contact">联系</a>
+        <!-- 暗色模式切换按钮 -->
+        <button class="theme-btn" id="themeBtn">暗色</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============ 2. Hero 首屏 ============ -->
+  <section id="home" class="hero">
+    <!-- <section> 表示一个内容板块，id="home" 让导航能跳转到这里 -->
+    <div class="container">
+      <!-- <h1> 是一级标题，一个页面通常只有一个，这里放你的名字 -->
+      <h1>你好，我是<span class="highlight">刘文祥</span></h1>
+
+      <!-- 副标题：一句话说明你的身份定位 -->
+      <p class="hero-subtitle">计算机科学与技术 · 大二 · C++ 方向</p>
+
+      <!-- 补充一句介绍，让面试官一眼知道你的目标 -->
+      <p class="hero-desc">
+        一个正在系统学习 C++ 与后端开发的大二学生，目标是找一份中厂实习。
+      </p>
+
+      <!-- 两个按钮：<a> 配合 CSS 也能做成按钮的样子 -->
+      <div class="hero-buttons">
+        <a href="#projects" class="btn btn-primary">查看项目</a>
+        <!-- target="_blank" 表示在新标签页打开，不离开你的网站 -->
+        <a href="https://github.com/你的用户名" class="btn btn-outline" target="_blank">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. 关于我 ============ -->
+  <section id="about" class="section">
+    <div class="container">
+      <h2 class="section-title">关于我</h2>
+      <!-- <ul> 是无序列表，每个 <li> 是一行 -->
+      <ul class="about-list">
+        <li><strong>学校：</strong>中南林业科技大学</li>
+        <li><strong>专业：</strong>计算机科学与技术</li>
+        <li><strong>年级：</strong>大二</li>
+        <li><strong>坐标：</strong>长沙</li>
+        <li><strong>方向：</strong>C++ 后端开发</li>
+      </ul>
+      <p class="about-text">
+        正在扎实补 C++ 基础、做项目，目标是 2027 年春天拿到一份中厂实习。
+        这里会持续记录我的学习与项目进展。
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 4. 技能栈 ============ -->
+  <section id="skills" class="section">
+    <div class="container">
+      <h2 class="section-title">技能栈</h2>
+      <!-- 技能标签：每个 <span> 是一个小标签，用 CSS 做成胶囊形状 -->
+      <div class="skills">
+        <span class="skill-tag">C++</span>
+        <span class="skill-tag">数据结构与算法</span>
+        <span class="skill-tag">STL</span>
+        <span class="skill-tag">Linux</span>
+        <span class="skill-tag">Git</span>
+        <span class="skill-tag">网络编程</span>
+        <span class="skill-tag">MySQL</span>
+        <span class="skill-tag">HTML / CSS</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. 项目展示 ============ -->
+  <section id="projects" class="section">
+    <div class="container">
+      <h2 class="section-title">项目</h2>
+      <!-- 项目卡片用网格布局排列，见 CSS 的 .project-grid -->
+      <div class="project-grid">
+
+        <!-- 卡片 1：个人网站（这个网站本身就是你的项目） -->
+        <article class="project-card">
+          <h3>个人网站</h3>
+          <p class="project-desc">
+            纯 HTML / CSS / JS 开发的个人主页，支持响应式布局与暗色模式，
+            使用 GitHub Pages 部署。
+          </p>
+          <div class="project-tags">
+            <span>HTML</span><span>CSS</span><span>JavaScript</span>
+          </div>
+        </article>
+
+        <!-- 卡片 2：留空位，等 Web 服务器做完就补上 -->
+        <article class="project-card">
+          <h3>高性能网络服务器</h3>
+          <p class="project-desc">
+            基于 epoll + Reactor 的 C++ HTTP 服务器（开发中，敬请期待）。
+          </p>
+          <div class="project-tags">
+            <span>C++</span><span>epoll</span><span>Linux</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. 页脚 / 联系 ============ -->
+  <footer id="contact" class="footer">
+    <!-- <footer> 语义化标签，表示页脚 -->
+    <div class="container">
+      <h2 class="section-title">联系我</h2>
+      <!-- 几个链接：GitHub、力扣、邮箱 -->
+      <div class="contact-links">
+        <a href="https://github.com/liuwenxiang666" target="_blank">GitHub</a>
+        <a href="https://leetcode.cn/u/chen-ping-an-ff3/" target="_blank">力扣</a>
+        <a href="cpacpa1010@qq.com">邮箱</a>
+        <!-- mailto: 会唤起用户的邮件客户端 -->
+      </div>
+      <p class="copyright">© 2026 刘文祥</p>
+    </div>
+  </footer>
+
+  <!-- 引入 JS 文件，放在 </body> 前，保证先加载完页面再执行脚本 -->
+  <script src="script.js"></script>
+</body>
+</html>
